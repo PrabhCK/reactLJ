@@ -1,0 +1,13 @@
+export const idCardTypes = ["Aadhar", "PAN"];
+export const propTypes = ["New", "Old"];
+export const windowsTypes = ["GLASS", "GRILL"];
+export const phoneProvidedBy = ["OWNER", "TENANT"];
+export const positions = ["Front", "Back", "Left", "Right"];
+export const unitStatuses = ["Occupied", "Vacant", "Under Maintenance", "Under Construction"];
+export const garbageDisposal = ["OWNER", "TENANT"];
+export const insideCleaning = ["OWNER", "TENANT"];
+export const outsideCleaning = ["OWNER", "TENANT"];
+export const shopLicense = ["OWNER", "TENANT"];
+export const costOfACandMaintenance = ["OWNER", "TENANT"];
+export const currencies = ["INR", "USD", "EUR", "RO"];
+export const doorFacingOptions = ["East", "West", "North", "South"];

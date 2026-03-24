@@ -1,0 +1,25 @@
+@import 'styles/variables.scss';
+.custom-select {
+    border: none; /* Remove the border */
+    box-shadow: none; /* Remove shadow (if any) */
+    background-color: transparent; /* Optional: make background transparent */
+    border-bottom: 1px solid dimgray;
+}
+
+.custom-select:focus {
+    border: none; /* Keep border removed on focus */
+    box-shadow: none; /* Keep shadow removed on focus */
+}
+.chip {
+    display: inline-block;
+    padding: 0.5em 1em;
+    margin: 0.2em;
+    background-color: #007bff;
+    color: white;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+.dropdown-menu.show {
+    display: block;
+}

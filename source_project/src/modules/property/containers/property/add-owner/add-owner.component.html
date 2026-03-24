@@ -1,0 +1,104 @@
+<div class="modal-header bg-secondary text-white d-flex justify-content-end align-items-center">
+    <h5> Add Owner/Leaser</h5>
+    <a class="btn-close" (click)="back()" aria-label="Close"></a>
+</div>
+<div class="modal-body">
+    <form [formGroup]="ownerLeaserForm" (submit)="submit()">
+        <div class="row my-3 mt-2">
+            <div class="col-6 mb-3">
+                <label class="form-label fw-bold">Name</label>
+                <input type="text" class="form-control" formControlName="ownerOrLeasorName"
+                    placeholder="Owner/Leasor Name">
+            </div>
+            <div class="col-6 mb-3">
+                <label class="form-label fw-bold">Type Of Id Card</label>
+                <select class="form-select" formControlName="typeOfIdCard">
+                    <option value="null" disabled>Select Id Card Type </option>
+                    <option *ngFor="let i of cardtypes" value="{{i.value}}">{{i.title}}</option>
+                </select>
+            </div>
+            <div class="col-6 mb-3">
+                <label class="form-label fw-bold">ID Card No.</label>
+                <input type="text" class="form-control" formControlName="idCardNo" placeholder="ID Card No.">
+            </div>
+
+            <div class="col-6 mb-3">
+                <label class="form-label fw-bold">Phone No</label>
+                <input type="tel" class="form-control" formControlName="phoneNo" placeholder="Phone No">
+            </div>
+            <div class="col-6 mb-3">
+                <label class="form-label fw-bold">Email</label>
+                <input type="email" class="form-control" formControlName="emaiId" placeholder="Email">
+            </div>
+            <div class="col-6 mb-3">
+                <label class="form-label fw-bold">Nationality</label>
+                <input type="text" class="form-control" formControlName="nationalityOfOwner" placeholder="Nationality">
+            </div>
+            <div class="row" formGroupName="address">
+
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Building Name</label>
+                    <input type="text" class="form-control" formControlName="buildingName" placeholder="Building Name">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Address Line 1</label>
+                    <input type="text" class="form-control" formControlName="addressLine1" placeholder="Address Line 1">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Landmark</label>
+                    <input type="text" class="form-control" formControlName="landMark" placeholder="Landmark">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Road Name</label>
+                    <input type="text" class="form-control" formControlName="roadName" placeholder="Road Name">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Road No</label>
+                    <input type="text" class="form-control" formControlName="roadNo" placeholder="Road No">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Street</label>
+                    <input type="text" class="form-control" formControlName="street" placeholder="Street">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Area</label>
+                    <input type="text" class="form-control" formControlName="area" placeholder="area">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">District Municipality</label>
+                    <input type="text" class="form-control" formControlName="districtMunicipality"
+                        placeholder="District Municipality">
+                </div>
+
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Country</label>
+                    <select class="form-select" formControlName="country" (change)="getStates($event)">
+                        <option value="null">Select Country </option>
+                        <option *ngFor="let i of countries" value="{{i.countryName}}">{{i.countryName}}</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">State</label>
+                    <select class="form-select" formControlName="state">
+                        <option value="null">Select State </option>
+                        <option *ngFor="let i of states" value="{{i}}">{{i}}</option>
+
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Zip Code</label>
+                    <input type="number" class="form-control"  min="0" formControlName="zipcode" placeholder="Zipcode">
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center w-100 gap-3">
+            <div>
+                <button type="submit" class="btn btn-primary px-5">Save</button>
+            </div>
+            <div>
+                <button type="button" class="btn btn-warning px-5" (click)="back()">Back</button>
+            </div>
+        </div>
+    </form>
+</div>

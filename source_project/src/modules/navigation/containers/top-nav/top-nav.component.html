@@ -1,0 +1,58 @@
+<nav class="sb-topnav navbar navbar-expand-lg navbar-dark bg-dark px-3">
+  <!-- Brand -->
+      
+  <a *ngIf="!isvisible" class="navbar-brand d-flex align-items-center pt-2" routerLink="/">
+    <img src="/assets/logo.jpeg" alt="Logo" style="height:45px;width: 78px; margin-right:8px;">
+    Leasing <br> Junction
+  </a>
+
+  <!-- Sidebar toggle button -->
+  <!-- <button class="btn btn-link btn-sm order-1 order-lg-0 me-3" id="sidebarToggle" data-cy="topNavToggleSideNav"
+    (click)="toggleSideNav()">
+    <fa-icon [icon]="['fas', 'bars']"></fa-icon>
+  </button> -->
+
+  <!-- Navbar toggler for small screens -->
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <!-- Navbar links + login/logout -->
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul *ngIf="role!='TENANT'" class="navbar-nav me-auto mb-2 mb-lg-0">
+       <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/property/dashboard">Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/property">Properties</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/about">Service Requests</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/property/enquiries">Enquiries</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/property/employee">Employees</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" routerLink="/property/tenent">Tenent</a>
+      </li>
+    </ul>
+
+    <ul *ngIf="role=='TENANT'" class="navbar-nav me-auto mb-2 mb-lg-0">
+       <li class="nav-item" *ngFor="let i of tMenus">
+        <a class="nav-link text-white" routerLinkActive="active" (click)="navigateTo(i.link)" [routerLinkActiveOptions]="{ exact: true }" >{{i.title}}</a>
+      </li>
+    </ul>
+    <!-- Right-aligned login/logout button -->
+    <div class="d-flex align-items-center">
+      <ng-container *ngIf="!isAuthenticated; else loggedIn">
+        <button class="btn btn-info" (click)="login()">Login</button>
+      </ng-container>
+      <ng-template #loggedIn>
+        <button class="btn btn-info" (click)="logout()">Logout</button>
+      </ng-template>
+    </div>
+  </div>
+</nav>

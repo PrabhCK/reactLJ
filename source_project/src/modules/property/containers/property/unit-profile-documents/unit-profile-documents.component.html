@@ -1,0 +1,48 @@
+<div class="card p-3 mt-3 bg-light">
+    <div class="row g-3 align-items-center">
+        <div class="col-auto">
+            <label for="inputPassword6" class="col-form-label fw-bold">Document Type :</label>
+        </div>
+        <div class="col-auto">
+            <input class="form-control me-2" type="text" [(ngModel)]="documentType" placeholder="E.g: PAN, Agreement">
+
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary" (click)="triggerFileInput()">Upload Document</button>
+            <input type="file" #fileInput style="display: none" (change)="uploadDocument($event)" />
+        </div>
+        
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Document Name</th>
+                    <th>Type</th>
+                    <th>Uploaded On</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let doc of documentsList; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ doc.fileName }}</td>
+                    <td>{{ doc.documentType }}</td>
+                    <td>{{ doc.creationDate | date:'short' }}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm me-2" (click)="downloadFile(doc.id)">
+                            <i class="bi bi-eye" title=""></i>
+                        </button>
+                        <!-- <button class="btn btn-success btn-sm me-2" (click)="downloadDocument(doc)">
+                        <i class="bi bi-download"  title="Download Document"></i> 
+                    </button>-->
+                        <button class="btn btn-danger btn-sm" (click)="deleteDocument(doc)">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="!documentsList || documentsList.length === 0">
+                    <td colspan="5" class="text-center">No data available !!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>

@@ -1,0 +1,142 @@
+<sb-top-nav></sb-top-nav>
+<div *ngIf="comingfrom!='search'">
+<div class="container-fluid h-100">
+    <div  class="mx-1">
+        <h5 class="my-3">Unit Profiles</h5>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Unit Name</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let t of unitProfileList; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ t.unitName }}</td>
+                    <td>{{ t.unitStatus }}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm me-2" (click)="viewUnit(t)">
+                            <i class="bi bi-eye" title=""></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="!unitProfileList || unitProfileList.length === 0">
+                    <td colspan="5" class="text-center">No data available !!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</div>
+<div class="mt-3">
+  <h3>{{unitProfileData?.unitName}}</h3>
+<ul class="nav nav-tabs " id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="home-tab" data-bs-toggle="tab" href="#home" role="tab" aria-controls="home"
+              aria-selected="true">Details</a>
+          </li>
+          <li  class="nav-item" role="presentation">
+            <a class="nav-link" id="profile-tab" data-bs-toggle="tab" href="#profile" role="tab" aria-controls="profile"
+              aria-selected="false">Tenancy</a>
+          </li>
+          <li class="nav-item" role="presentation">
+            <a class="nav-link" id="contact-tab" data-bs-toggle="tab" href="#contact" role="tab" aria-controls="contact"
+              aria-selected="false">Documents</a>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+            <div class="mt-4">
+              <div class="card p-4 bg-light">
+                <div class="row mb-3">
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold ">Unit No</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.unitNumber}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Area of Unit</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.areaOfUnit}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Type</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.unitProfileType}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Sub Type</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.unitProfileSubType}}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Windows Type</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.windowsType}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Dimensions</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.dimensions}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Electricity Account No:</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.electricityAccNo}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Water Account No</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.waterAccNo}}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Inner Rooms(Available)</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.innerRooms}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Security</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.securityProvided=='true'?'Yes': 'No'|
+                        uppercase}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Unit Status</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.unitStatus}}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div  class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+            <app-unit-profile-tenent *ngIf="unitProfileData" [unitProfileId]="unitProfileData.unitProfileId"  [tenency]="tenencyData" ></app-unit-profile-tenent>
+
+          </div>
+          <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+            <app-unit-profile-documents *ngIf="unitProfileData && tenencyData"  [tenency]="tenencyData"></app-unit-profile-documents>
+
+          </div>
+
+        </div>
+      </div>

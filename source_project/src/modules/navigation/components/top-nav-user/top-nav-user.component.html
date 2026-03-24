@@ -1,0 +1,51 @@
+<nav class="navbar navbar-expand-lg ">
+    <div class="flex justify-content-between">
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active text-white" routerLink="/property">Properties</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" routerLink="/about">Service Requests</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" routerLink="/services">Documents</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" routerLink="/contact">Employees</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" routerLink="/property/tenent">Tenent</a>
+                </li>
+            </ul>
+
+
+            <li *ngIf="isAuthenticated" class="nav-item dropdown dropdown-user no-caret log" ngbDropdown placement="bottom-right"
+                display="dynamic">
+                <a class="nav-link dropdown-toggle" id="userDropdown" ngbDropdownToggle data-cy="userMenu" role="button"
+                    aria-haspopup="true" aria-expanded="false">
+                    <fa-icon [icon]="['fas', 'user']"></fa-icon>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right" ngbDropdownMenu aria-labelledby="dropdownUser">
+                    <li><a class="dropdown-item" routerLink="/dashboard">Settings</a></li>
+                    <li><a class="dropdown-item" routerLink="/dashboard">Activity Log</a></li>
+                    <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+
+                </div>
+            </li>
+           
+        </div>
+      
+    </div>
+    <div></div>
+    
+    <li class="nav-item text-right" placement="bottom-right"display="dynamic">
+        <ng-container *ngIf="!isAuthenticated; else loggedIn">
+            <button class="btn btn-info" (click)="login()">Login</button>
+          </ng-container>
+          <ng-template #loggedIn>
+            <button class="btn btn-info"  (click)="logout()">Logout</button>
+          </ng-template>
+    </li>
+  
+</nav>

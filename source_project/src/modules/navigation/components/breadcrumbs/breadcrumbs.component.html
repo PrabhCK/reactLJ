@@ -1,0 +1,7 @@
+<ol class="breadcrumb mb-3">
+    <li class="breadcrumb-item" *ngFor="let breadcrumb of breadcrumbs" [ngClass]="{ active: breadcrumb.active }">
+        <a *ngIf="breadcrumb.link" [routerLink]="breadcrumb.link">{{
+            breadcrumb.text
+            }}</a><span *ngIf="!breadcrumb.link"><b>{{ breadcrumb.text }} </b></span>
+    </li>
+</ol>

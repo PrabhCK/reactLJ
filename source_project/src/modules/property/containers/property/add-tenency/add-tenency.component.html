@@ -1,0 +1,128 @@
+
+<div class="modal-header bg-secondary text-white d-flex justify-content-end align-items-center">
+        <h5 class="fw-bold">Add Tenency</h5>
+        <a class="btn-close" (click)="activeModal.dismiss('cancel')" aria-label="Close"></a>
+</div>
+    <div class="modal-body">
+        <form [formGroup]="addTenencyForm" (submit)="submitTenecy()">
+            <div class="row m-3">
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Tenant</label>
+                    <select class="form-select" formControlName="tenantId">
+                        <option value="null" disabled>Select Tenant</option>
+                        <option *ngFor="let i of tenantData" value="{{i.tenantId}}">{{i?.tenantName}}</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Garbage Disposal</label>
+                    <select class="form-select" formControlName="garbageDisposal">
+                        <option value="null" disabled>Select Property Type</option>
+                        <option *ngFor="let i of garbageDisposals" value="{{i.title}}">{{i.title}}</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Inside Cleaning </label>
+                    <select class="form-select" formControlName="insideCleaning">
+                        <option value="null" disabled>Select Property Type </option>
+                        <option *ngFor="let i of insideCleaning" value="{{i.title}}">{{i.title}}</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Outside Cleaning </label>
+                    <select class="form-select" formControlName="outsideCleaning">
+                        <option value="null" disabled>Select Property Type </option>
+                        <option *ngFor="let i of insideCleaning" value="{{i.title}}">{{i.title}}</option>
+                    </select>
+                </div>
+
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Cost of Car and Maintenance
+                    </label>
+                    <select class="form-select" formControlName="costOfACandMaintenance">
+                        <option value="null" disabled>Select</option>
+                        <option *ngFor="let i of costOfACandMaintenance" value="{{i.title}}">{{i.title}}</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Mode of Payment</label>
+                    <select class="form-select" formControlName="modeOfPayment">
+                        <option value="Cash">Cash</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Unit License
+                    </label>
+                    <select class="form-select" formControlName="unitLicense">
+                        <option value="null" disabled>Select Unit License</option>
+                        <option *ngFor="let i of shopLicense" value="{{i.title}}">{{i.title}}</option>
+                    </select>
+                </div>
+
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Unit Profile Sub Type</label>
+                    <select class="form-select" formControlName="typeOfBusiness">
+                        <option value="null" disabled>Select Unit Profile Sub Type </option>
+                        <option *ngFor="let i of businessType" value="{{i.value}}">{{i.title}}</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Tenancy Commencing Date
+                    </label>
+                    <input type="date" class="form-control" formControlName="tenancyCommencingDate"
+                        placeholder="mm/dd/yyyy">
+
+                </div>
+
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Tenancy Expiry Date
+                    </label>
+                    <input type="date" class="form-control" formControlName="tenancyExpiryDate"
+                        placeholder="mm/dd/yyyy">
+
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Key Handover Date (mm/dd/yyyy)
+                    </label>
+                    <input type="date" class="form-control" formControlName="keysHandOverDate" placeholder="mm/dd/yyyy">
+                </div>
+
+
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Key Return Date (mm/dd/yyyy)</label>
+                    <input type="date" class="form-control" formControlName="keysReturnDate" placeholder="mm/dd/yyyy">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Tenancy Tenure </label>
+                    <input type="number"  min="0" class="form-control" formControlName="tenancyTennure">
+                </div>
+
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Rent
+                    </label>
+                    <input type="number"  min="0" class="form-control" formControlName="rent">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Renewal Proposed Terms
+                    </label>
+                    <input type="number"  min="0" class="form-control" formControlName="renewalProposedTerms">
+                </div>
+                 <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Maintainance Amount </label>
+                    <input type="number"  min="0" class="form-control" formControlName="maintenanceAmount">
+                </div>
+                <div class="col-12 mb-3">
+                    <textarea type="text" class="form-control" formControlName="comments"></textarea>
+                </div>
+                <div class="col-6 mb-3">
+                    <input type="checkbox" class="m-1" formControlName="appliancesProvided">
+                    <label> Appliances Provided </label><br>
+                    <input type="checkbox" class="m-1" formControlName="airconditionProvided">
+                    <label>Air condition Provided</label><br>
+                </div>
+            </div>
+            <div class="d-flex justify-content-center m-2">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+
+        </form>
+    </div>

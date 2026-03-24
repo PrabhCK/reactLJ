@@ -1,0 +1,260 @@
+<div *ngIf="tenency?.tenancyId" class="m-1">
+    <div class="card p-3 mt-3 bg-light">
+        <div class="row mb-3 ">
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Current Tenant:</span>
+                <div class="property-name">
+                    <p>-
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Tenancy ID:</span>
+                <div class="property-name">
+                    <p>{{tenency?.tenancyId}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Status:</span>
+                <div class="property-name">
+                    <p>{{ tenency?.tenancyStatus }}</p>
+                </div>
+            </div>
+         
+        </div>
+    </div>
+    <div class="card p-3 mt-3 bg-light">
+        <div class="row mb-3">
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Garbage Disposal:</span>
+                <div class="property-name">
+                    <p>{{tenency?.garbageDisposal}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Inside Cleaning:</span>
+                <div class="property-name">
+                    <p>{{tenency?.insideCleaning}}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Cost of Car & Maintenance:</span>
+                <div class="property-name">
+                    <p>{{tenency?.costOfACandMaintenance}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Type of License:</span>
+                <div class="property-name">
+                    <p>{{tenency?.unitLicense}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Custodian ID:</span>
+                <div class="property-name">
+                    <p>{{tenency?.custodianId}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Tenancy
+                    Commencing Date:</span>
+                <div class="property-name">
+                    <p>{{tenency?.tenancyCommencingDate}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Tenancy Expiry Date:</span>
+                <div class="property-name">
+                    <p>{{tenency?.tenancyExpiryDate}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Tenancy Tenure:</span>
+                <div class="property-name">
+                    <p>{{tenency?.tenancyTennure}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Renewal Proposed Terms:</span>
+                <div class="property-name">
+                    <p>{{tenency?.renewalProposedTerms}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Tenancy Agreement:</span>
+                <div class="property-name">
+                    <p>-
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Maintenance Amount:</span>
+                <div class="property-name">
+                    <p>{{tenency?.maintenanceAmount}}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card p-3 mt-3 bg-light">
+        <div class="row ">
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Rent:</span>
+                <div class="property-name">
+                    <p>{{tenency?.rent}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Mode of Payment:</span>
+                <div class="property-name">
+                    <p>{{tenency?.modeOfPayment}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Comments:</span>
+                <div class="property-name">
+                    <p>{{tenency?.comments}}
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-12">
+                <span class="fw-bold">Tenant ID:</span>
+                <div class="property-name">
+                    <p>{{tenency?.tenantId}}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="my-3 text-center" *ngIf="!tenency">
+    <p>No Tenancy Found !!</p>
+</div>
+<div class="mx-1">
+    <h5 class="my-3">Tenenacy List</h5>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Tenancy Id</th>
+                <th>Status</th>
+                <th>Expiry Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let t of tenancyList; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ t.tenancyId }}</td>
+                <td>{{ t.tenancyStatus }}</td>
+                <td>{{ t.tenancyExpiryDate | date:'short' }}</td>
+                <td>
+                    <button class="btn btn-primary btn-sm me-2" (click)="viewTenancy(t)">
+                        <i class="bi bi-eye" title=""></i>
+                    </button>
+                </td>
+            </tr>
+            <tr *ngIf="!tenancyList || tenancyList.length === 0">
+                <td colspan="5" class="text-center">No data available !!</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- View Tenancy Modal -->
+<ng-template #viewTenancyModal let-modal>
+    <div class="modal-header">
+        <h6 class="modal-title">Tenancy Details </h6>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+    </div>
+    <div class="modal-body">
+        <table class="table table-bordered">
+
+        
+            <tr>
+                <th>Garbage Disposal</th>
+                <td>{{tData?.garbageDisposal}}</td>
+            </tr>
+            <tr>
+                <th>Inside Cleaning:</th>
+                <td>{{tData?.insideCleaning}}</td>
+            </tr>
+            <tr>
+                <th>Cost of AC and Maintenance:</th>
+                <td>{{tData?.costOfACandMaintenance}}</td>
+            </tr>
+            <tr>
+                <th>Unit License:</th>
+                <td>{{tData?.unitLicense}}</td>
+            </tr>
+            <tr>
+                <th>Rent:</th>
+                <td>{{tData?.rent}}</td>
+            </tr>
+            <tr>
+                <th>Mode of Payment:</th>
+                <td>{{tData?.modeOfPayment}}</td>
+            </tr>
+            <tr>
+                <th>Tenancy Tennure:</th>
+                <td>{{tData?.tenancyTennure}}</td>
+            </tr>
+            <tr>
+                <th>Tenancy Commencing Date:</th>
+                <td>{{tData?.tenancyCommencingDate | date:'short'}}</td>
+            </tr>
+            <tr>
+                <th>Tenancy Expiry Date:</th>
+                <td>{{tData?.tenancyExpiryDate | date:'short'}}</td>
+            </tr>
+            <tr>
+                <th>Renewal Proposed Terms:</th>
+                <td>{{tData?.renewalProposedTerms}}</td>
+            </tr>
+            <tr>
+                <th>Comments:</th>
+                <td>{{tData?.comments}}</td>
+            </tr>
+            <tr>
+                <th>Tenancy Status:</th>
+                <td>{{tData?.tenancyStatus}}</td>
+            </tr>
+            <tr>
+                <th>Custodian ID:</th>
+                <td>{{tData?.custodianId}}</td>
+            </tr>
+            <tr>
+                <th>Maintenance Amount:</th>
+                <td>{{tData?.maintenanceAmount}}</td>
+            </tr>
+            <tr>
+                <th>Appliances Provided:</th>
+                <td>{{tData?.appliancesProvided ? 'Yes' : 'No'}}</td>
+            </tr>
+            <tr>
+                <th>Air Condition Provided:</th>
+                <td>{{tData?.airconditionProvided ? 'Yes' : 'No'}}</td>
+            </tr>
+            <tr>
+                <th>Keys Hand Over Date:</th>
+                <td>{{tData?.keysHandOverDate | date:'short'}}</td>
+            </tr>
+            <tr>
+                <th>Keys Return Date:</th>
+                <td>{{tData?.keysReturnDate | date:'short'}}</td>
+            </tr>
+        </table>
+        <!-- Add more fields as needed -->
+    </div>
+</ng-template>

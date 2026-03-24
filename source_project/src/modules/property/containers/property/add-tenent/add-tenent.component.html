@@ -1,0 +1,77 @@
+
+<div class="modal-header bg-secondary text-white d-flex justify-content-end align-items-center">
+    <h5> Add Tenent</h5>
+    <a class="btn-close" ria-label="Close" (click)="activeModal.dismiss('cancel')"></a>
+</div><div class="modal-body">
+    <form [formGroup]="addtenentForm" (ngSubmit)="submitAddTenent()" >
+        <div class="row">
+            <div class="col-12 form-group ">
+            <label class="form-label fw-bold mb-3">Tenent Name</label>
+            <input class="form-control" formControlName="tenantName" />
+
+        </div>
+        </div>
+       
+       
+        <div   class="row my-3">
+            <div class="col-6 form-group">
+                <label class="fw-bold ">PassPort No</label>
+                <input class="form-control" type="text" formControlName="passportNo" />
+            </div>
+            <div class="col-6 form-group ">
+                <label class="fw-bold mb-3">Labour Card No</label>
+                <input class="form-control" type="number"  min="0" formControlName="laborCardNo" />
+            </div>
+        </div>
+        <div   class="row my-3">
+            <div class="col-6 form-group ">
+                <label class="fw-bold mb-3">Ethnicity</label>
+                <input class="form-control" type="text" formControlName="ethnicity" />
+            </div>
+            <div class="col-6 form-group  ">
+                <label class="fw-bold mb-3">Sponsor Name</label>
+                <input class="form-control" type="text" formControlName="sponsorName" />
+            </div>
+        </div>
+        <div   class="row my-3">
+            <div class="col-6 form-group ">
+                <label class="fw-bold mb-3">CRN number</label>
+                <input class="form-control"  type="text" formControlName="cRNumber" />
+            </div>
+            <div class="col-6 form-group">
+                <label class="fw-bold mb-3">Telephone No</label>
+                <input class="form-control" type="number"  min="0" formControlName="telePhone" />
+            </div>
+        </div>
+        <div  class="row my-3">
+            <div class="col-6 form-group ">
+                <label class="fw-bold mb-3">Email</label>
+                <input class="form-control" type="email" formControlName="email" />
+                <small *ngIf="addtenentForm.get('email')?.invalid && addtenentForm.get('email')?.touched" class="text-danger">
+                  Please enter a valid email.
+                </small>
+
+            </div>
+            <div class="col-6 form-group  ">
+                <label class="fw-bold mb-3">Area</label>
+                <input class="form-control" type="text" formControlName="area" />
+            </div>
+        </div>
+        <div class="row my-3">
+            <div class="col-6 form-group ">
+                <label class="fw-bold mb-3">Postal Code</label>
+                <input class="form-control" type="number"  min="0" formControlName="postalCode" />
+            </div>
+            <div class="col-6 form-group ">
+                <label class="fw-bold mb-3">Post Box Number</label>
+                <input class="form-control" type="number"  min="0" formControlName="postBoxNumber" />
+            </div>
+        </div>
+       
+        <div class="text-center">
+            <button type="button" class="btn btn-outline-dark" (click)="activeModal.dismiss('cancel')">Cancel</button>
+            <button type="submit" class="btn btn-primary ms-2" [disabled]="addtenentForm.invalid">Submit</button>
+
+        </div>
+    </form>
+</div>

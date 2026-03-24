@@ -1,0 +1,42 @@
+<div class="row mt-3">
+    <div class="col-6">
+        <!-- <h4>{{!isPropCreated ?'Properties':'Create Property'}}</h4> -->
+    </div>
+    <div class="col-6 text-end">
+        <button class="btn btn-secondary rounded-pill" (click)="addTenent()"><i class="fa fa-plus"></i> Add
+            Tenent</button>
+    </div>
+</div>
+
+<div class="mt-5">
+    <table class="table table-hover table-striped align-middle " datatable [dtOptions]="dtOptions"
+        [dtTrigger]="dtTrigger">
+        <thead>
+            <tr>
+                <th scope="col">Tenant Name</th>
+                <th scope="col">Sponsor Name </th>
+                <th class="text-center" scope="col">Email</th>
+                <th scope="col">Phone No</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let i of tenentData">
+                <td>{{i.tenantName}}</td>
+                <td>{{i.sponsorName}}</td>
+                <td class="text-center">{{i.email}}</td>
+                <td>{{i.telePhone}}</td>
+                <td class="text-center">
+                    <button class="btn btn-sm btn-outline-primary me-2">
+                        <i class="fa fa-edit"></i>
+                    </button>
+
+                    <button class="btn btn-sm btn-outline-danger">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>

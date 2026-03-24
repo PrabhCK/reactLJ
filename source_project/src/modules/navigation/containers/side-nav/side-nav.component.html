@@ -1,0 +1,90 @@
+<nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion" [ngClass]="isvisible?'d-none':''">
+  <div class="sb-sidenav-menu overflow-auto">
+
+    <div class="nav mt-3">
+      <form #searchForm="ngForm" class="mx-2">
+        <h5>Filters</h5>
+        <div class="mt-2 ">
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="inlineRadioOptions" [(ngModel)]="searchValue"
+              id="property" value="Property" (change)="typeChange($event)">
+            <label class="form-check-label" for="searchValue">Property</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="inlineRadioOptions" [(ngModel)]="searchValue" 
+            id="unit" value="Unit" (change)="typeChange($event)">
+            <label class="form-check-label" for="unit">Unit</label>
+          </div>
+        </div>
+        <div class="form-group mt-2">
+          <label class="form-label">Area <small class="text-danger">*</small></label>
+          <ng-select [items]="locationList" [(ngModel)]="selectedLocation" [multiple]="true" placeholder="Select Area"
+            name="location" #location="ngModel" required class="ng-select-bootstrap">
+          </ng-select>
+          <div *ngIf="location.invalid && location.touched" class="text-danger">
+            <small *ngIf="location.errors?.['required']">Area is required.</small>
+          </div>
+        </div>
+        <div class="form-group mt-2">
+
+          <label class="form-label ">
+            Category <small class="text-danger">*</small>
+          </label>
+          <ng-select [items]="groupedSubCategories" bindLabel="value" [multiple]="true" groupBy="group" name="Category"
+            #cat="ngModel" [(ngModel)]="selectedCat" placeholder="Select Category" (change)="onSelectionChange()">
+            <ng-option *ngFor="let item of groupedSubCategories" [value]="item" [disabled]="isDisabled(item)">
+              {{ item.name }}
+            </ng-option>
+          </ng-select>
+          <div *ngIf="cat.invalid && cat.touched" class="text-danger">
+            <small *ngIf="cat.errors?.['required']">Category is required.</small>
+          </div>
+        </div>
+
+        <!-- <div class="form-group mt-2">
+          <label class="form-label">Category <small class="text-danger">*</small></label>
+          <select id="category" name="category" #category="ngModel" (change)="getUnitTypes($event)" class="form-select custom-select bg-dark text-white"
+            placeholder="category" [(ngModel)]="propType" required>
+            <option [value]="null" disabled>Category</option>
+            <option *ngFor="let i of propertytypes" [value]="i.value">{{i.title}}</option>
+          </select>
+          <div *ngIf="category.invalid && category.touched" class="text-danger">
+            <small *ngIf="category.errors?.['required']">Category is required.</small>
+          </div>
+        </div> -->
+
+        <!-- <div *ngIf="searchValue=='Unit'" class="form-group">
+          <label class="form-label mt-3">Unit Type</label>
+          <select class="form-select custom-select bg-dark text-white" placeholder="Search Location" name="subCategory"
+            [(ngModel)]="subCategory">
+            <option value="null" disabled>Select Unit Type</option>
+            <option *ngFor="let i of labelsList" [value]="i">{{i|titlecase}}</option>
+          </select>
+        </div> -->
+        <div class="form-group mt-3">
+          <label class="form-label">Search</label>
+          <input type="text" class="form-control text-dark " placeholder="Enter to Search" [(ngModel)]="searchText"
+            name="searchText" />
+        </div>
+        <!-- <div class="form-group">
+          <label class="form-label mt-4">Labels</label>
+          <ng-select class="ng-autocomplete text-white custom-select " [items]="labelsList" [multiple]="true"
+            name="selectedLables" [(ngModel)]="selectedLables">
+          </ng-select>
+        </div> -->
+        <label class="form-label mt-4">Occupancy State</label>
+        <div class="form-group" *ngFor="let i of unitStatusList">
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="unitStatus" [value]="i.title"
+              (change)="unitstatusChange($event,i.title)">
+            <label class="form-check-label" for="inlineCheckbox1">{{i.title}}</label>
+          </div>
+        </div>
+        <div class="d-flex mt-4 gap-3 justify-content-center mb-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="reset()">Reset</button>
+          <button [disabled]="selectedLocation.length===0 || selectedCat.length===0" type="button" class="btn btn-primary" (click)="search()">Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</nav>

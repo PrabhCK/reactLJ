@@ -1,0 +1,133 @@
+<div class="modal-header bg-secondary text-white d-flex justify-content-end align-items-center">
+    <h5 class="fw-bold">Edit Property</h5>
+    <a class="btn-close" (click)="activeModal.dismiss('cancel')" aria-label="Close"></a>
+</div>
+<div class="modal-body">
+    <form [formGroup]="editPropertyForm">
+            <div class="row my-3">
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Name</label>
+                    <input type="text" class="form-control" formControlName="propertyName" placeholder="Property Name">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Property Type</label>
+                    <select class="form-select" formControlName="propertiesCategory">
+                        <option value="null" disabled>Select Property Type </option>
+                        <option *ngFor="let i of propertyType" value="{{i.title}}">{{i.title}}</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Current Owner / Leaser Profile</label>
+                    <select class="form-select" formControlName="currentOwner">
+                        <option value="0" disabled>Select Current Owner</option>
+                        <option *ngFor="let i of currentOwners" value="{{i.ownerLeaserProfileId}}">
+                            {{i.ownerOrLeasorName}}</option>
+                    </select>
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Previous Owner / Leaser Profile</label>
+                    <select class="form-select" formControlName="previousOwner">
+                        <option value="0" disabled>Select Previous Owner</option>
+                        <option *ngFor="let i of previousOwners" value="{{i.ownerLeaserProfileId}}">
+                            {{i.ownerOrLeasorName}}</option>
+                    </select>
+                </div>
+                
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Care Taker</label>
+                    <select class="form-select" formControlName="careTaker">
+                        <option value="0" disabled>Select Care Taker</option>
+                        <option *ngFor="let i of careTakerlist" value="{{i.employeeId}}">
+                            {{i.custodianName}}</option>
+                    </select>
+                </div>
+
+                <div class="col-6 mb-3">
+                    <div class="mb-1">
+                        <label for="propertyType" class="form-label fw-bold"></label>
+                    </div>
+                    <div *ngFor="let i of propTypes" class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="newOrOld" id="{{i.title}}" [value]="i.title"
+                            formControlName="newOrOld">
+                        <label class="form-check-label">
+                            {{i.title}}
+                        </label>
+                    </div>
+
+                </div>
+                <div *ngIf="editPropertyForm.get('newOrOld').value === 'Old'" class="col-6 mb-3">
+                    <label class="form-label fw-bold">Age of Property</label>
+                    <input type="number"  min="0" class="form-control" placeholder="age" formControlName="ageOfProperty">
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Value Of Property</label>
+                    <input type="number"  min="0" class="form-control" formControlName="valueOfProperty"
+                        placeholder="e.g: 20,000">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Ownership Documents</label>
+                    <input type="text" class="form-control" formControlName="ownershipDocuments"
+                        placeholder="e.g: Sale Deed">
+                </div>
+
+                <div class="col-6 mb-3">
+                    <div class="mb-1">
+                        <label for="propertyType" class="form-label fw-bold">Brokerage Paid</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="brokeragePaid" id="true" [value]="true"
+                            formControlName="brokeragePaid">
+                        <label class="form-check-label">
+                            Yes
+                        </label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="brokeragePaid" id="false" [value]="false"
+                            formControlName="brokeragePaid">
+                        <label class="form-check-label">
+                            No
+                        </label>
+                    </div>
+                </div>
+                <div *ngIf="editPropertyForm.get('brokeragePaid').value === true">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-bold">Brokerage</label>
+                            <input type="number"  min="0" class="form-control" formControlName="brokerage"
+                                placeholder="e.g: 20,000">
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label fw-bold">Name Of Broker</label>
+                            <input type="text" class="form-control" formControlName="nameOfBroker"
+                                placeholder="Name Of Broker">
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Source Of Finance</label>
+                    <input type="text" class="form-control" formControlName="sourceOfFinance" placeholder="e.g : Loan">
+                </div>
+                <div class="col-6 mb-3">
+                    <label class="form-label fw-bold">Currency</label>
+                    <select class="form-select" formControlName="currency">
+                        <option value="null" disabled>Select Currency </option>
+                        <option value="INR">INR</option>
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="RO">RO</option>
+                    </select>
+                </div>
+            </div>
+            <div class="d-flex justify-content-center w-100 gap-3">
+              
+                <div>
+                    <button type="button" class="btn btn-primary px-5" (click)="submitForm()">Save</button>
+                </div>
+
+            </div>
+        </form>
+</div>

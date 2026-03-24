@@ -1,0 +1,138 @@
+  <div class="container py-4">
+
+    <!-- Header -->
+    <div class="mb-4">
+      <h5 class="fw-bold">Dashboard</h5>
+      <p class="text-muted mb-0">Welcome back, manage your properties efficiently</p>
+    </div>
+
+    <!-- Blue Banner -->
+    <div class="bg-blue d-flex flex-wrap justify-content-between align-items-center mb-4">
+      <div>
+        <h4 class="fw-semibold mb-1">Property Manager</h4>
+        <p class="mb-0">Welcome back, jayakrishnan. Here's your property management overview.</p>
+      </div>
+      <div class="text-end">
+        <span class="badge bg-light text-dark me-2">Administrator</span>
+        <small>Last login: Today, 9:30 AM</small>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-4 ">
+      <div class="col-md-3">
+        <div class="card card-stat shadow-sm">
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="text-muted">Active Properties</p>
+            <p class="fw-bold">{{data?.numberOfProperties}}</p>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+             <p class="text-muted">Occupied Units</p>
+            <p class="fw-bold">{{data?.numberOfOccupiedUnits}}</p>
+          </div>
+        </div>
+      </div>
+  <div class="col-md-3">
+        <div class="card card-stat shadow-sm">
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="text-muted">No. Of Small Commercial</p>
+            <p class="fw-bold">{{data?.noOfSmallCommercial}}</p>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="text-muted">No. Of Large Commercial</p>
+            <p class="fw-bold">{{data?.noOfLargeCommercial}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card card-stat shadow-sm">
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="text-muted">No. Of Residential</p>
+            <p class="fw-bold">{{data?.noOfResidential}}</p>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="text-muted">No. Of Vacant Residential Units</p>
+            <p class="fw-bold">{{data?.noOfVacantResUnits}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card card-stat shadow-sm">
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="text-muted">Under Maintenance</p>
+            <p class="fw-bold">{{data?.underMaintenance}}</p>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="text-muted">Under Construction</p>
+            <p class="fw-bold">{{data?.underConstruction}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-stat shadow-sm  h-100 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="text-muted">Pending Tasks</p>
+            <p class="fw-bold">{{data?.pendingTasks}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card card-stat shadow-sm  h-100 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="text-muted">Active Leases</p>
+            <p class="fw-bold">{{data?.endOfLeaseThisMonth}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-stat shadow-sm  h-100 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center">
+              <p class="text-muted">Total No. Of Staff</p>
+              <p class="fw-bold">{{data?.totalNoOfStaff}}</p>
+          </div>
+        </div>
+      </div>
+    
+       <div class="col-md-3">
+          <div class="card card-stat shadow-sm">
+            <div class="d-flex justify-content-between align-items-center">
+              <p class="text-muted">Tenancy Count</p>
+              <p class="fw-bold">{{data?.tenancySummary?.tenancyCount}}</p>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <p class="text-muted">No. Of Expiry Current Month</p>
+              <p class="fw-bold">{{data?.tenancySummary?.noOfExpiryCurrentMonth}}</p>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <p class=" text-muted">No. Of Expiry Three Month</p>
+              <p class="fw-bold">{{data?.tenancySummary?.noOfExpiryThreeMonth}}</p>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <p class=" text-muted">No Of Expiry Six Month</p>
+              <p class="fw-bold">{{data?.tenancySummary?.noOfExpirySixMonth}}</p>
+            </div>
+          </div>
+        </div>
+    
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <p class="fw-bold mb-3">Quick Actions</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-primary btn-compact" routerLink="/property/add-property"><i
+              class="bi bi-building-add me-2"></i> Add Property</button>
+          <button class="btn btn-success btn-compact" (click)="goToAddTenant()"><i class="bi bi-person-plus me-2"></i>
+            Add Tenant</button>
+          <button class="btn btn-info btn-compact text-white"><i class="bi bi-file-earmark-plus me-2"></i> New
+            Lease</button>
+          <button class="btn btn-warning btn-compact text-white"><i class="bi bi-gear me-2"></i> Settings</button>
+        </div>
+      </div>
+    </div>
+
+  </div>

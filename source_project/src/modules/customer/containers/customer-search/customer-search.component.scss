@@ -1,0 +1,91 @@
+  .ng-select .ng-select-container{
+    background-color: #fff !important;
+}
+.search-banner {
+  position: relative;
+  background-image: url('/assets/img/banner.png'); /* your banner */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 60px 0;
+}
+
+/* Optional dark overlay for better contrast */
+.search-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.search-banner .container {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* CARD */
+.property-card{
+    border-radius:18px;
+    overflow:hidden;
+    cursor:pointer;
+    background:#fff;
+    transition: all .35s ease;
+    box-shadow:0 8px 24px rgba(0,0,0,.06);
+}
+
+.property-card:hover{
+    transform: translateY(-10px);
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+}
+
+/* IMAGE */
+.img-wrapper{
+    position:relative;
+    height:200px;
+    overflow:hidden;
+}
+
+.img-wrapper img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition: transform .6s ease;
+}
+
+/* zoom effect */
+.property-card:hover img{
+    transform: scale(1.08);
+}
+
+/* gradient */
+.img-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);
+}
+
+
+
+/* content */
+.property-content{
+    padding:16px;
+}
+
+.property-content h5{
+    margin:0;
+    font-weight:600;
+}
+
+.location{
+    margin-top:6px;
+    color:#6c757d;
+    font-size:14px;
+}
+
+.filter-section {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.05);
+}

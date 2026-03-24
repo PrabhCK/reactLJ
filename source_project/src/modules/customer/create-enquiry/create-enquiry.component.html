@@ -1,0 +1,82 @@
+<div class="modal-header bg-secondary text-white text-center"><h5>Create Enquiry</h5></div>
+<div class="modal-body">
+    <form [formGroup]="enquiryFrom" (ngSubmit)="submitEnquiry()" >
+        <div class="row">
+            <div class="col-12 form-group mb-1">
+            <label class="form-label fw-bold mb-1">Name</label>
+            <input class="form-control" formControlName="tenantName" />
+
+        </div>
+        </div>
+       
+       
+        <div   class="row my-1">
+            <div class="col-6 form-group mb-1">
+                <label class="fw-bold mb-1">Passport No</label>
+                <input class="form-control" type="text"  min="0" formControlName="passportNo" />
+            </div>
+            <div class="col-6 form-group  mb-1">
+                <label class="fw-bold mb-1">Labour Card No</label>
+                <input class="form-control" type="number"  min="0" formControlName="laborCardNo" />
+            </div>
+        </div>
+        <div   class="row my-1">
+            <div class="col-6 form-group mb-1">
+                <label class="fw-bold mb-1">Ethnicity</label>
+                <input class="form-control" type="text" formControlName="ethnicity" />
+            </div>
+            <div class="col-6 form-group  mb-1">
+                <label class="fw-bold mb-1">Sponsor Name</label>
+                <input class="form-control" type="text" formControlName="sponsorName" />
+            </div>
+        </div>
+        <div   class="row my-1">
+           
+            <div class="col-6 form-group  mb-1">
+                <label class="fw-bold mb-1">Telephone No</label>
+                <input class="form-control" type="number"  min="0" formControlName="telePhone" />
+            </div>
+              <div class="col-6 form-group mb-2">
+                <label class="fw-bold mb-1">Email</label>
+                <input class="form-control" type="email" formControlName="email" />
+            </div>
+        </div>
+        <div  class="row my-1">     
+            <!-- <div class="col-4 form-group  mb-2">
+                <label class="fw-bold mb-1">Area</label>
+                <input class="form-control" type="text" formControlName="area" />
+            </div> -->
+              <div class="col-4 form-group mb-1">
+                <label class="fw-bold mb-1">Postal Code</label>
+                <input class="form-control" type="number"  min="0" formControlName="postalCode" />
+            </div>
+            <div class="col-4 form-group  mb-1">
+                <label class="fw-bold mb-1">Post Box Number</label>
+                <input class="form-control" type="number"  min="0" formControlName="postBoxNumber" />
+            </div>
+        </div>
+        <div class="row my-1">
+          
+        </div>
+        <div class="row my-1">
+            <div class="col-6 form-group mb-1">
+                <label class="fw-bold mb-3">Tenancy Required Date</label>
+                <input class="form-control" type="date" formControlName="tenancyRequiredDate" />
+            </div>
+            <div class="col-6 form-group  mb-1">
+                <label class="fw-bold mb-3">Tenancy Expiry Date</label>
+                <input class="form-control" type="date" formControlName="tenancyExpiryDate" />
+            </div>
+            <div class="col-6 form-group mb-1">
+                <label class="fw-bold mb-3">Family Member Count</label>
+                <input class="form-control" type="number"  min="0" formControlName="familyMemberCount" />
+            </div>
+        </div>
+       
+        <div class="text-center">
+            <button type="button" class="btn btn-outline-dark" (click)="activeModal.dismiss('cancel')">Cancel</button>
+            <button type="submit" class="btn btn-primary ms-2" [disabled]="enquiryFrom.invalid">Submit</button>
+
+        </div>
+    </form>
+</div>

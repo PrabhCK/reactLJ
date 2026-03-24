@@ -1,0 +1,82 @@
+<sb-top-nav></sb-top-nav>
+
+
+<div class="container-fluid mt-4">
+    <form #searchForm="ngForm" novalidate (ngSubmit)="search(searchForm)">
+        <div class="row justify-content-md-center">
+            <div class="col-4">
+                <label class="form-label fw-bold">
+                    Area <small class="text-danger">*</small>
+                </label>
+                <ng-select [items]="locations" [(ngModel)]="selectedLocation" [multiple]="true"
+                    placeholder="Select Area" name="location" #location="ngModel" required class="ng-select-bootstrap">
+                </ng-select>
+                <div *ngIf="submitted" class="text-danger">
+                    <small *ngIf="location.errors?.['required']">Area is required.</small>
+                </div>
+            </div>
+            <div class="col-4">
+                <label class="form-label fw-bold">
+                    Category <small class="text-danger">*</small>
+                </label>
+                <ng-select [items]="groupedSubCategories" bindLabel="value" [multiple]="true" groupBy="group"
+                    name="Category" #Category="ngModel" [(ngModel)]="selectedCat" placeholder="Select Category"
+                    (change)="onSelectionChange()" required>
+                    <ng-option *ngFor="let item of groupedSubCategories" [value]="item" [disabled]="isDisabled(item)">
+                        {{ item.name }}
+                    </ng-option>
+                </ng-select>
+
+
+                <div *ngIf="submitted" class="text-danger">
+                    <small *ngIf="Category.errors?.['required']">Category is required.</small>
+                </div>
+            </div>
+
+
+            <!-- <div class="col-4">
+                                <label class="form-label fw-bold">
+                                    Category <small class="text-danger">*</small>
+                                </label>
+                                <select class="form-select" [(ngModel)]="selectedCat" name="selectedCat"
+                                    (change)="onCategoryChange($event)">
+                                    <option value="" disabled>Select Category</option>
+                                    <optgroup *ngFor="let cat of categoryData" [label]="cat.value">
+                                        <option *ngFor="let sub of cat.subCategories" [value]="sub.name"
+                                            [attr.data-category]="cat.name">
+                                            {{ sub.value }}
+                                        </option>
+                                    </optgroup>
+                                </select>
+                            </div> -->
+            <div class="col-3 mt-4">
+                <button type="submit" class="btn btn-warning me-2">Search</button>
+                <button type="button" class="btn btn-primary" (click)="reset()">Reset</button>
+            </div>
+        </div>
+    </form>
+    <div
+        class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    </div>
+    <div class="row mt-2" *ngIf="searchResults?.length>0">
+        <div *ngFor="let i of searchResults | paginate: { itemsPerPage: 8, currentPage: page }" class="col-md-3 my-2">
+            <div class="card" (click)="gotoUnitDetails(i)">
+                <img class="card-img-top" alt="{{i.unitName}}" src="assets/img/{{i.imgUrl}}" (error)="onError(i)">
+                <div class="card-body">
+                    <h5 class="card-title">{{i.unitName}}</h5>
+                    <!-- <p class="card-text">{{i.addressId.addressLine1}}</p> -->
+                </div>
+            </div>
+        </div>
+        <div class="d-flex justify-content-center mt-3">
+            <pagination-controls (pageChange)="page = $event" previousLabel="«" nextLabel="»">
+            </pagination-controls>
+        </div>
+    </div>
+
+    <div *ngIf="searchResults?.length==0" class="row text-center mt-2">
+        <p class="card-text">No items to display. Please select relevant filters to view the desired
+            content.</p>
+    </div>
+</div>
+

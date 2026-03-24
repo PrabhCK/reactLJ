@@ -1,0 +1,16 @@
+@import 'styles/variables.scss';
+@media (max-width: 991.98px) { // Bootstrap lg breakpoint
+  .navbar-collapse {
+    padding: 10px;
+    background-color: #343a40; // or any color you want
+  }
+
+  .navbar-collapse .nav-link {
+    color: white; // optional, to ensure text is visible
+  }
+}
+.nav-link.active {
+  font-weight: 600;
+  border: 1px solid white;
+  border-radius: 10px;
+}

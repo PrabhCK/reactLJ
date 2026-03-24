@@ -1,0 +1,9 @@
+<a class="nav-link" [routerLink]="sideNavItem.link" (click)="expanded = !expanded"
+    [ngClass]="{ active: isActive, collapsed: !expanded }">
+    <div class="sb-nav-link-icon" *ngIf="sideNavItem.icon">
+    </div>
+    {{ sideNavItem.text }}
+    <div class="sb-sidenav-collapse-arrow">
+        <fa-icon class="ml-auto" *ngIf="sideNavItem.submenu" [icon]="['fas', 'angle-down']"></fa-icon>
+    </div>
+</a>

@@ -1,0 +1,154 @@
+<div class="modal-header bg-secondary text-white d-flex justify-content-end align-items-center">
+    <h5 class="fw-bold">Unit Profile</h5>
+    <a class="btn-close" (click)="activeModal.dismiss('cancel')" aria-label="Close"></a>
+</div>
+<div class="modal-body">
+
+    <div class="d-flex justify-content-between align-items-center">
+    </div>
+
+    <form [formGroup]="subunitForm"
+        (ngSubmit)="propertyData.propertiesCategory == 'Residential'?createUnitForResidential():submitForm()">
+        <div class="row mt-3">
+            <div class="col-6 form-group mb-2">
+                <label class="form-label fw-bold mb-3">Unit Profile Type</label>
+                <select class="form-select" formControlName="unitProfileType"
+                    (change)="propertyData.propertiesCategory == 'Residential'? getResidentialUnitSubType():getUnitSubTypes()">
+                    <option [value]="null" selected disabled>Select Unit Profile Type</option>
+                    <option *ngFor="let i of unitProfileTypes" value="{{i.title}}">{{i.title}}</option>
+                </select>
+            </div>
+            <div class="col-6 form-group mb-2">
+                <label class="form-label fw-bold mb-3">Unit Profile Sub Type</label>
+                <select class="form-select" formControlName="unitProfileSubType">
+                    <option [value]="null" selected disabled>Select Unit Profile Sub Type</option>
+                    <option *ngFor="let i of unitProfileSubTypes" value="{{i.title}}">{{i.title}}</option>
+                </select>
+            </div>
+        </div>
+
+
+        <div class="row my-3">
+            <div class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Unit Name</label>
+                <input type="text" class="form-control" formControlName="unitName" />
+            </div>
+
+            <!-- Start --Fields for residential-->
+            <div class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Building No.</label>
+                <input type="text" class="form-control" formControlName="buildingNumber" />
+            </div>
+            <div *ngIf="propertyData.propertiesCategory == 'Residential'" class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Area Of Unit</label>
+                <select class="form-control form-select" formControlName="areaOfUnit">
+                    <option [value]="null" selected disabled>Select Area Of Unit</option>
+                    <option value="SqFt">SqFt</option>
+                    <option value="SqMt">SqMt</option>
+                </select>
+            </div>
+            <div *ngIf="propertyData.propertiesCategory == 'Residential'" class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Area</label>
+                <input type="text" class="form-control" formControlName="area" />
+            </div>
+            <div class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Door Facing</label>
+                <select class="form-select" formControlName="doorFacing">
+                    <option [value]="null" selected disabled>Select Door Facing</option>
+                    <option value="East">East</option>
+                    <option value="West">West</option>
+                    <option value="North">North</option>
+                    <option value="South">South</option>
+                </select>
+            </div>
+            <div *ngIf="propertyData.propertiesCategory == 'Residential'" class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">No. Of Inner Rooms</label>
+                <input class="form-control" formControlName="noOfInnerRooms" />
+            </div>
+
+            <!-- <div class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Min Rent</label>
+                <input class="form-control" formControlName="minRent" />
+            </div>
+            <div class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Max Rent</label>
+                <input class="form-control" formControlName="maxRent" />
+            </div> -->
+            <!-- end --Fields for residential-->
+
+            <div *ngIf="propertyData.propertiesCategory != 'Residential'" class="col-6 form-group  mb-2">
+                <label class="form-label fw-bold mb-3">Windows Type</label>
+                <select class="form-select" formControlName="windowsType">
+                    <option [value]="null" disabled>Select Windows Type </option>
+                    <option *ngFor="let i of windowsType" value="{{i.title}}">{{i.title}}</option>
+                </select>
+            </div>
+            <div class="col-6 form-group  mb-2">
+                <label class="form-label fw-bold mb-3">Phone Provided By</label>
+                <select class="form-select" formControlName="phoneProvidedBy">
+                    <option [value]="null" disabled>Select Provided By</option>
+                    <option *ngFor="let i of phoneProvidedBy" value="{{i.title}}">{{i.title}}</option>
+                </select>
+            </div>
+            <div class="col-6 form-group  mb-2">
+                <label class="form-label fw-bold mb-3">Preferencial Position</label>
+                <select class="form-select" formControlName="preferencialPosition">
+                    <option [value]="null" disabled>Select Position</option>
+                    <option *ngFor="let i of positions" value="{{i.title}}">{{i.title}}</option>
+                </select>
+            </div>
+            <div *ngIf="propertyData.propertiesCategory != 'Residential'" class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Dimension</label>
+                <input class="form-control" formControlName="dimension" />
+            </div>
+            <div class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-2">Security</label><br>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" formControlName="security" [value]="'TRUE'">
+                    <label class="form-check-label" for="inlineRadio1">Yes</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" formControlName="security" [value]="'FALSE'">
+                        <label class="form-check-label" for="inlineRadio2">No</label>
+                    </div>
+                </div>
+            </div>
+
+
+            <div *ngIf="propertyData.propertiesCategory != 'Residential'" class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-2">Inner Rooms</label><br>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" formControlName="innerRooms" [value]="'Yes'">
+                    <label class="form-check-label" for="inlineRadio1">Yes</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" formControlName="innerRooms" [value]="'No'">
+                        <label class="form-check-label" for="inlineRadio2">No</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Floor No</label>
+                <input class="form-control" formControlName="floorNo" />
+            </div>
+            <div class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Electricity Account No</label>
+                <input class="form-control" formControlName="electriciyAccountNo" />
+            </div>
+            <div class="col-6 form-group  mb-2">
+                <label class="fw-bold mb-3">Water Account No</label>
+                <input class="form-control" formControlName="waterAccountNo" />
+            </div>
+            <div class="col-6 form-group  mb-2">
+                <label class="form-label fw-bold mb-3">Unit Status</label>
+                <select class="form-select" formControlName="unitStatus">
+                    <option [value]="null" disabled>Select Unit Status</option>
+                    <option *ngFor="let i of units" value="{{i.title}}">{{i.title}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="text-center">
+            <button type="button" class="btn btn-outline-dark" (click)="activeModal.dismiss('cancel')">Cancel</button>
+            <button type="submit" class="btn btn-primary ms-2" [disabled]="subunitForm.invalid">Submit</button>
+
+        </div>
+    </form>
+</div>

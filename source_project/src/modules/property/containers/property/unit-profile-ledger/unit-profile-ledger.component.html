@@ -1,0 +1,102 @@
+<div class="ledger-shell mt-4">
+  <div class="ledger-hero">
+    <div>
+      <p class="ledger-subtitle">Financial Overview</p>
+        </div>
+    <div class="ledger-tabs">
+      <button
+        type="button"
+        class="ledger-tab"
+        [class.active]="activeTab === 'consolidated'"
+        (click)="setActiveTab('consolidated')">
+        <span class="tab-label">Consolidated</span>
+        <span class="tab-value">{{ invoiceCount }}</span>
+      </button>
+      <button
+        type="button"
+        class="ledger-tab"
+        [class.active]="activeTab === 'invoices'"
+        (click)="setActiveTab('invoices')">
+        <span class="tab-label">Invoices</span>
+        <span class="tab-value">{{ invoiceCount }}</span>
+      </button>
+      <button
+        type="button"
+        class="ledger-tab"
+        [class.active]="activeTab === 'payments'"
+        (click)="setActiveTab('payments')">
+        <span class="tab-label">Payments</span>
+        <span class="tab-value">{{ paymentCount }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="isLoading">Loading invoices...</div>
+
+  <div class="ledger-list" *ngIf="!isLoading && activeTab === 'payments'; else invoiceContent">
+    <div class="empty-state">No data available!!</div>
+  </div>
+
+  <ng-template #invoiceContent>
+    <div class="ledger-summary" *ngIf="!isLoading && activeTab === 'consolidated'">
+      <div class="summary-card">
+        <span class="summary-label">Total Invoices</span>
+        <strong>{{ invoiceCount }}</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Payments</span>
+        <strong>{{ paymentCount }}</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Invoice Amount</span>
+        <strong>${{ totalInvoiceAmount }}</strong>
+      </div>
+    </div>
+
+    <div class="ledger-table-wrap" *ngIf="!isLoading && visibleInvoices.length > 0; else emptyLedger">
+      <table
+        datatable
+        [dtOptions]="dtOptions"
+        [dtTrigger]="dtTrigger"
+        class="table ledger-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Invoice Id</th>
+            <th>Billing Type</th>
+            <th>Invoice Date</th>
+            <th>Due Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Breakdown</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let entry of visibleInvoices">
+            <td>
+              <div class="invoice-cell">
+                <span class="invoice-chip">IN</span>
+                <strong>#{{ entry.invoiceId }}</strong>
+              </div>
+            </td>
+            <td>{{ entry.commecialOrResidential }}</td>
+            <td>{{ entry.invoiceDate }}</td>
+            <td>{{ entry.dueDate }}</td>
+            <td class="amount-text">{{ entry.totalAmount | currency:'INR':'symbol' }}</td>
+            <td><span class="status-badge">{{ entry.invoiceStatus }}</span></td>
+            <td class="breakdown-cell">{{ getInvoiceDetails(entry) }}</td>
+            <td>
+              <button type="button" class="download-link" (click)="downloadInvoice(entry)">
+                Download
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-template>
+
+  <ng-template #emptyLedger>
+    <div class="empty-state" *ngIf="!isLoading">No ledger entries available.</div>
+  </ng-template>
+</div>

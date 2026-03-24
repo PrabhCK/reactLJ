@@ -1,0 +1,129 @@
+<div class="search-banner">
+  <div class="container">
+    <form #searchForm="ngForm" novalidate (ngSubmit)="search(searchForm)">
+      <div class="row justify-content-md-center align-items-end">
+        <div class="col-4">
+          <label class="form-label fw-bold text-white">
+            Area <small class="text-danger">*</small>
+          </label>
+          <ng-select [items]="locations" [(ngModel)]="selectedLocation" [multiple]="true" placeholder="Select Area"
+            name="location" #location="ngModel" required class="ng-select-bootstrap">
+          </ng-select>
+
+          <div *ngIf="submitted" class="text-danger">
+            <small *ngIf="location.errors?.['required']">Area is required.</small>
+          </div>
+        </div>
+
+        <div class="col-4">
+          <label class="form-label fw-bold text-white">
+            Category <small class="text-danger">*</small>
+          </label>
+          <ng-select [items]="groupedSubCategories" bindLabel="value" [multiple]="true" groupBy="group" name="Category"
+            #Category="ngModel" [(ngModel)]="selectedCat" placeholder="Select Category" (change)="onSelectionChange()"
+            required>
+          </ng-select>
+
+          <div *ngIf="submitted" class="text-danger">
+            <small *ngIf="Category.errors?.['required']">Category is required.</small>
+          </div>
+        </div>
+
+        <div class="col-3 mt-4">
+          <button type="submit" class="btn btn-warning me-2">Search</button>
+          <button type="button" class="btn btn-primary" (click)="reset()">Reset</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+</div>
+<!-- <div *ngIf="originalResults?.length > 0" class="row mb-3 filter-section">
+  <div class="col-md-3">
+    <label class="fw-bold">Property Type</label>
+    <select class="form-select" [(ngModel)]="selectedFilterCategory" (change)="applyFilters()">
+      <option value="">All</option>
+      <option *ngFor="let c of categories" [value]="c.value">
+        {{ c.name }}
+      </option>
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <label class="fw-bold">Configuration</label>
+    <ng-select [items]="groupedSubCategories" bindLabel="value" bindValue="value" [multiple]="true"
+      [(ngModel)]="selectedFilterSubCategory" (change)="applyFilters()" placeholder="Select Configuration">
+    </ng-select>
+  </div>
+
+  <div class="col-md-2 d-flex align-items-end">
+    <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+      Clear Filters
+    </button>
+  </div>
+</div> -->
+<div class="row mt-2" *ngIf="searchResults?.length>0">
+  <div *ngFor="let i of searchResults | paginate: { itemsPerPage: 8, currentPage: page }" class="col-md-2 my-2">
+    <div class="property-card" (click)="gotoUnitDetails(i)">
+      <div class="img-wrapper">
+        <img alt="{{i.unitName}}" src="assets/img/{{i.imgUrl}}" (error)="onError(i)" />
+        <div class="img-overlay"></div>
+      </div>
+
+      <div class="property-content">
+        <h5>{{i.unitName}}</h5>
+        <p class="location"> {{i.areaOfUnit}} </p>
+        <p class="location"> {{i.maxRent}} </p>
+        <p class="location"> {{i.unitProfileSubType}} </p>
+
+      </div>
+
+    </div>
+  </div>
+  <div class="d-flex justify-content-center mt-3">
+    <pagination-controls (pageChange)="page = $event" previousLabel="«" nextLabel="»">
+    </pagination-controls>
+  </div>
+</div>
+<div class="row mt-5">
+  <h4>Filter By</h4>
+  <div class="col-4 mt-3"  (click)="searchByConfig('2 BHK')">
+    <div class="property-card">
+      <div class="img-wrapper">
+        <img alt="2 BHK" src="assets/img/resendential.jpeg" (error)="onError('')" />
+        <div class="img-overlay"></div>
+      </div>
+      <div class="property-content text-center">
+        <h5>2 BHK</h5>
+      </div>
+    </div>
+  </div>
+   <div class="col-4 mt-3" (click)="searchByConfig('3 BHK')">
+    <div class="property-card">
+      <div class="img-wrapper">
+        <img alt="3 BHK" src="assets/img/resendential.jpeg" (error)="onError('')" />
+        <div class="img-overlay"></div>
+      </div>
+      <div class="property-content text-center">
+        <h5>3 BHK</h5> 
+      </div>
+    </div>
+  </div>
+   <div class="col-4  mt-3" (click)="searchByConfig('4 BHK')">
+    <div class="property-card">
+      <div class="img-wrapper">
+        <img alt="4 BHK" src="assets/img/resendential.jpeg" (error)="onError('')" />
+        <div class="img-overlay"></div>
+      </div>
+      <div class="property-content text-center">
+        <h5>4 BHK</h5> 
+      </div>
+    </div>
+  </div>
+</div>
+<!-- <div *ngIf="searchResults?.length==0" class="row text-center mt-2">
+  <p class="card-text">No items to display. Please select relevant filters to view the desired
+    content.</p>
+</div> -->

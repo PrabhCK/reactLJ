@@ -1,0 +1,149 @@
+
+  <sb-dashboard-head></sb-dashboard-head>
+  <div class="d-flex justify-content-start mb-4">
+    <button class="btn btn-secondary rounded-pill" (click)="onBack()">
+      <i class="bi bi-arrow-left me-2"></i>Back
+    </button>
+  </div>
+
+
+  <div class="m-1">
+    <div class="row">
+      <div class="">
+        <!-- <div class="d-flex justify-content-between mb-1">
+          <h1 class="fw-bold ">{{unitProfileData?.unitName}}</h1>
+        </div> -->
+        <div class="d-flex justify-content-between my-3">
+          <h5>{{unitProfileData?.unitName}}</h5>
+          <div class="flex">    
+             <button class="btn btn-secondary me-1 rounded-pill">
+            <i class="fa fa-pencil me-2"></i>Edit Details</button>
+            <button *ngIf="!tenencyData?.tenancyId" class="btn btn-secondary me-1 rounded-pill" (click)="addTenency()">
+            <i class="fa fa-plus me-2"></i>Add Tenancy</button>
+            <button *ngIf="userData?.role=='User'" class="btn btn-secondary rounded-pill" (click)="createEnquiry()">
+              <i class="fa fa-plus me-2"></i>Enquire Now</button>
+            </div>
+      
+        </div>
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="home-tab" data-bs-toggle="tab" href="#home" role="tab" aria-controls="home"
+              aria-selected="true">Details</a>
+          </li>
+          <li  class="nav-item" role="presentation">
+            <a class="nav-link" id="profile-tab" data-bs-toggle="tab" href="#profile" role="tab" aria-controls="profile"
+              aria-selected="false">Tenancy</a>
+          </li>
+          <li class="nav-item" role="presentation">
+            <a class="nav-link" id="contact-tab" data-bs-toggle="tab" href="#contact" role="tab" aria-controls="contact"
+              aria-selected="false">Documents</a>
+          </li>
+          <li *ngIf="userData?.role !== 'User'" class="nav-item" role="presentation">
+            <a class="nav-link" id="ledger-tab" data-bs-toggle="tab" href="#ledger" role="tab" aria-controls="ledger"
+              aria-selected="false">Ledger</a>
+          </li>
+        </ul>
+
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+            <div class="mt-4">
+              <div class="card p-4 bg-light">
+                <div class="row mb-3">
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold ">Unit No</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.unitNumber}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Area of Unit</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.areaOfUnit}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Type</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.unitProfileType}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Sub Type</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.unitProfileSubType}}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Windows Type</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.windowsType}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Dimensions</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.dimensions}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Electricity Account No:</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.electricityAccNo}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Water Account No</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.waterAccNo}}</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Inner Rooms(Available)</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.innerRooms}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Security</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.securityProvided=='true'?'Yes': 'No'|
+                        uppercase}}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <span class="fw-bold">Unit Status</span>
+                    <div class="property-name">
+                      <p>{{unitProfileData?.unitStatus}}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div  class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+            <app-unit-profile-tenent   [tenency]="tenencyData" ></app-unit-profile-tenent>
+
+          </div>
+          <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+            <app-unit-profile-documents *ngIf="tenencyData" [tenency]="tenencyData"></app-unit-profile-documents>
+
+          </div>
+          <div *ngIf="userData?.role !== 'User'" class="tab-pane fade" id="ledger" role="tabpanel" aria-labelledby="ledger-tab">
+            <app-unit-profile-ledger
+              [unitProfileData]="unitProfileData"
+              [unitId]="unitProfileData?.unitProfileId || unitId"
+              [tenency]="tenencyData">
+            </app-unit-profile-ledger>
+          </div>
+
+          <!-- <hr style="height:2px;border-width:0;color:gray;background-color:black"> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
